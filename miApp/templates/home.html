@@ -16,8 +16,14 @@
     {% if tareas %}
     <ul>
         {% for tarea in tareas %}
-            <li>{{tarea.titulo}}</li>
-            {% endfor %}
+        <li>
+            <form action="{% url 'eliminar' tarea.id %}" method="POSt">
+                {% csrf_token %}
+                {{tarea.titulo}}
+                <button type="submit">Borrar</button>
+            </form>
+        </li>
+        {% endfor %}
     </ul>
     {% else %}
         <h2>No hay tareas :C</h2>
